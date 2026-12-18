@@ -1,0 +1,49 @@
+{
+  "name": "qa-swaglabs-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node node_modules/@playwright/test/cli.js test",
+    "test:all": "npm test && npm run test:performance && npm run test:security",
+    "test:headed": "node node_modules/@playwright/test/cli.js test --headed",
+    "test:tc01": "node node_modules/@playwright/test/cli.js test tests/assignment/TC01-login.spec.ts",
+    "test:tc02": "node node_modules/@playwright/test/cli.js test tests/assignment/TC02-product-sorting.spec.ts",
+    "test:tc02:headed": "node node_modules/@playwright/test/cli.js test tests/assignment/TC02-product-sorting.spec.ts --headed",
+    "test:tc02:performance": "node node_modules/@playwright/test/cli.js test --config=playwright.performance.config.ts tests/performance/tc02-product-sorting-performance.spec.ts",
+    "test:tc03": "node node_modules/@playwright/test/cli.js test tests/assignment/TC03-add-to-cart.spec.ts",
+    "test:tc03:headed": "node node_modules/@playwright/test/cli.js test tests/assignment/TC03-add-to-cart.spec.ts --headed",
+    "test:tc03:performance": "node node_modules/@playwright/test/cli.js test --config=playwright.performance.config.ts tests/performance/tc02-add-to-cart.spec.ts",
+    "test:record": "node node_modules/@playwright/test/cli.js test --config=playwright.recording.config.ts --headed",
+    "test:tc04": "node node_modules/@playwright/test/cli.js test tests/assignment/TC04-cart-verification.spec.ts",
+    "test:tc04:headed": "node node_modules/@playwright/test/cli.js test tests/assignment/TC04-cart-verification.spec.ts --headed",
+    "test:tc05": "node node_modules/@playwright/test/cli.js test tests/assignment/TC05-checkout.spec.ts",
+    "test:tc05:headed": "node node_modules/@playwright/test/cli.js test tests/assignment/TC05-checkout.spec.ts --headed",
+    "test:tc06": "node node_modules/@playwright/test/cli.js test tests/assignment/TC06-order-comploetion.spec.ts",
+    "test:tc06:headed": "node node_modules/@playwright/test/cli.js test tests/assignment/TC06-order-completion.spec.ts --headed",
+    "test:tc07": "node node_modules/@playwright/test/cli.js test tests/assignment/TC07-order-comploetion-pdf.spec.ts",
+    "test:tc07:headed": "node node_modules/@playwright/test/cli.js test tests/assignment/TC07-order-completion-pdf.spec.ts --headed",
+    "test:tc01:record": "node node_modules/@playwright/test/cli.js test --config=playwright.recording.config.ts tests/assignment/TC01-login.spec.ts --headed",
+    "test:security": "node node_modules/@playwright/test/cli.js test --config=playwright.security.config.ts",
+    "test:performance": "node node_modules/@playwright/test/cli.js test --config=playwright.performance.config.ts --repeat-each=5",
+    "test:performance:headed": "node node_modules/@playwright/test/cli.js test --config=playwright.performance.config.ts --repeat-each=5 --headed",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "report": "node node_modules/@playwright/test/cli.js show-report",
+    "report:performance": "node node_modules/@playwright/test/cli.js show-report playwright-performance-report",
+    "report:security": "node node_modules/@playwright/test/cli.js show-report playwright-security-report",
+    "test:security:headed": "node node_modules/@playwright/test/cli.js test --config=playwright.security.config.ts --headed",
+    "test:all:headed": "npm run test:headed && npm run test:performance:headed && npm run test:security:headed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.12",
+    "pdf-parse": "^2.4.5"
+  }
+}
